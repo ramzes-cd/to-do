@@ -14,6 +14,10 @@ const inputElement = document.querySelector(".to-do__input");
 function loadTasks() {
 	const savedTasks = localStorage.getItem("tasks");
 
+	if (saveTasks === null) {
+		return;
+	}
+
 	if (savedTasks) {
 		return JSON.parse(savedTasks);
 	}
@@ -29,6 +33,25 @@ function createItem(item) {
 	const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
 	const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
+
+	textElement.textContent = item;
+
+	deleteButton.addEventListener("click", () => {
+		clone.remove();
+
+		const tasks = getTasksFromDOM();
+		saveTasks(tasks);
+	});
+
+	duplicateButton.addEventListener("click", () => {
+		const itemName = textElement.textContent;
+		const newItem = createItem(itemName);
+
+		listElement.prepend(newItem);
+
+		const tasks = getTasksFromDOM();
+		saveTasks(tasks);
+	});
 }
 
 function getTasksFromDOM() {
