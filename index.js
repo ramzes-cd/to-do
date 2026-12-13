@@ -79,6 +79,31 @@ function getTasksFromDOM() {
 }
 
 function saveTasks(tasks) {
-
+	localStorage.setItem("tasks", JSON.stringify(tasks));
 }
+
+let currentItems = loadTasks();
+
+currentItems.forEach((item) => {
+	const itemElement = createItem(item);
+	listElement.append(itemElement);
+});
+
+formElement.addEventListener("submit", (evt) => {
+	evt.preventDefault();
+
+	const itemName = inputElement.value.trim();
+
+	if(!itemName) {
+		return;
+	}
+
+	const newItem = createItem(itemName);
+	listElement.prepend(newItem);
+
+	const tasks = getTasksFromDOM();
+	saveTasks(tasks);
+
+	inputElement.value = "";
+});
 
