@@ -59,7 +59,11 @@ function createItem(item) {
 	});
 
 	textElement.addEventListener("blur", () => {
-		textElement.setAttribute("contenteditable", "flase");
+		textElement.setAttribute("contenteditable", "false");
+
+		if (textElement.textContent === "") {
+			clone.remove();
+		}
 
 		const tasks = getTasksFromDOM();
 		saveTasks(tasks);
@@ -94,7 +98,7 @@ formElement.addEventListener("submit", (evt) => {
 
 	const itemName = inputElement.value.trim();
 
-	if(!itemName) {
+	if (!itemName) {
 		return;
 	}
 
