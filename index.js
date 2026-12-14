@@ -1,4 +1,4 @@
-let items = [
+const items = [
 	"Сделать проектную работу",
 	"Полить цветы",
 	"Пройти туториал по Реакту",
@@ -14,14 +14,13 @@ const inputElement = document.querySelector(".to-do__input");
 function loadTasks() {
 	const savedTasks = localStorage.getItem("tasks");
 
-	if (saveTasks === null) {
-		return;
-	}
-
 	if (savedTasks) {
-		return JSON.parse(savedTasks);
+		try {
+			return JSON.parse(savedTasks);
+		} catch {
+			return items;
+		}
 	}
-
 	return items;
 }
 
@@ -61,12 +60,26 @@ function createItem(item) {
 	textElement.addEventListener("blur", () => {
 		textElement.setAttribute("contenteditable", "false");
 
-		if (textElement.textContent === "") {
+		const newText = textElement.textContent.trim();
+
+		if (!newText) {
 			clone.remove();
+		} else {
+			textElement.textContent = newText;
 		}
 
 		const tasks = getTasksFromDOM();
 		saveTasks(tasks);
+	});
+
+	textElement.addEventListener("keydown", (evt) => {
+		if (evt.key === "Enter") {
+			evt.preventDefault();
+			if (textElement.textContent.trim() === ""){
+				return;
+			}
+			textElement.blur();
+		}
 	});
 
 	return clone;
