@@ -16,7 +16,11 @@ function loadTasks() {
 
 	if (savedTasks) {
 		try {
-			return JSON.parse(savedTasks);
+			const parseTask = JSON.parse(savedTasks);
+
+			if (Array.isArray(parseTask)) {
+				return parseTask;
+			}
 		} catch {
 			return items;
 		}
@@ -53,6 +57,7 @@ function createItem(item) {
 	});
 
 	editButton.addEventListener("click", () => {
+		textElement.dataset.oldText = textElement.textContent
 		textElement.setAttribute("contenteditable", "true");
 		textElement.focus();
 	});
@@ -63,6 +68,7 @@ function createItem(item) {
 		const newText = textElement.textContent.trim();
 
 		if (!newText) {
+			textElement.textContent = textElement.dataset.oldText
 			clone.remove();
 		} else {
 			textElement.textContent = newText;
@@ -75,7 +81,7 @@ function createItem(item) {
 	textElement.addEventListener("keydown", (evt) => {
 		if (evt.key === "Enter") {
 			evt.preventDefault();
-			if (textElement.textContent.trim() === ""){
+			if (textElement.textContent.trim() === "") {
 				return;
 			}
 			textElement.blur();
